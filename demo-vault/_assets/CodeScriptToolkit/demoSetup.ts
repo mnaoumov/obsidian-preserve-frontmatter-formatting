@@ -11,7 +11,7 @@ const NOTICE_DURATION_IN_MILLISECONDS = 8000;
 /**
  * The sample note exactly as this vault ships it, so the reset button can put it back byte for byte.
  */
-const SAMPLE_NOTE_CONTENT = "---\n# A hand-formatted block. Every line of it is something Obsidian's own rewrite would change.\ndish: \"Pancakes\"   # quoted on purpose\ntags: [breakfast, sweet]\n\nstatus: draft\nservings:    4\n---\n\n# Sample note\n\nThe buttons in [01 Edit a property from any plugin](<../01 Edit a property from any plugin.md>) change this note's `status` property. Switch to **Source mode** to see the front matter exactly as it is stored.\n";
+const SAMPLE_NOTE_CONTENT = '---\n# A hand-formatted block. Every line of it is something Obsidian\'s own rewrite would change.\ndish: "Pancakes"   # quoted on purpose\ntags: [breakfast, sweet]\n\nstatus: draft\nservings:    4\n---\n\n# Sample note\n\nThe buttons in [01 Edit a property from any plugin](<../01 Edit a property from any plugin.md>) change this note\'s `status` property. Switch to **Source mode** to see the front matter exactly as it is stored.\n';
 
 /**
  * Reads the sample note's properties through `app.fileManager.processFrontMatter()` and changes nothing.
