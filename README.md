@@ -56,9 +56,9 @@ A value that **does** change is written in the default style, so a changed quote
 
 | Plugin | Features | How `Preserve Frontmatter Formatting` differs |
 | --- | --- | --- |
-| [`yaml-comments`](https://github.com/alangrainger/obsidian-yaml-comments) | Unlisted BRAT starter; restores whole-line comments after `processFrontMatter()` | Same preservation goal; also preserves inline comments, quotes, whitespace and lists; covers `obsidian-lib` writes |
+| [`yaml-comments`](https://github.com/alangrainger/obsidian-yaml-comments) | Unlisted BRAT starter; restores whole-line comments after `processFrontMatter()` | Same goal as `yaml-comments`; adds: inline comments, quotes, blank lines, indentation and inline lists; covers `obsidian-lib` writes |
 
-Last searched for similar plugins on 2026-10-26.
+Last searched for similar plugins on 2026-11-22.
 
 ## Installation
 
