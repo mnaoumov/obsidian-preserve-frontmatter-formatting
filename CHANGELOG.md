@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 1.1.1
+
+This release has 9 documentation changes. 7 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Documentation
+
+- **readme:** add the missing comma to the Debugging section
+- write the remaining command names as code
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- refresh the README See also section
+- switch the README badge line to the plugin set
+- **changelog:** regroup the published release notes for readers
+- make issue attachments optional and strongly encouraged
+- link to the Obsidian resources page
+
 ## 1.1.0
 
 This release has 1 new feature and 4 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
