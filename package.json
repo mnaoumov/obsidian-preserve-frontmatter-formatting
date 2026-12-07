@@ -1,7 +1,7 @@
 {
   "name": "preserve-frontmatter-formatting",
   "version": "1.1.1",
-  "description": "Keeps the formatting of your YAML front matter - comments, quoting, blank lines, indentation and inline lists - when any plugin edits a property.",
+  "description": "Keeps the formatting of your YAML front matter - comments, quoting, blank lines, indentation and inline lists - when any plugin edits your properties.",
   "keywords": [
     "obsidian",
     "obsidian-plugin",
