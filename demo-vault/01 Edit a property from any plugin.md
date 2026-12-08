@@ -51,3 +51,9 @@ It does not cover a plugin that writes the note's text itself, bypassing both.
 ## When it steps back
 
 It never makes a note worse than Obsidian would have. If a block uses YAML that it cannot splice faithfully, for example anchors and aliases, the write falls back to Obsidian's own rewrite, exactly as if the plugin were not installed.
+
+## What it leaves to Obsidian
+
+- **A value that does change is written in the default style.** A changed quoted string comes back unquoted, the same as Obsidian would write it. Only the lines the change does not reach keep their characters.
+- **It replaces `processFrontMatter()` for Markdown files rather than wrapping it**, because the formatting is lost inside that method, where a wrapper cannot reach. Another plugin that patched the same method **before** this one loaded is therefore not called for Markdown files; one that patches it **after** wraps this plugin as usual.
+- **It keeps comments as well as the `yaml` library can place them, which is not perfectly.** That library documents its own comment handling as not completely stable, in particular for trailing comments. Comments on lines the change does not reach are never re-emitted at all, so they are safe. A comment beside a property that is removed or rewritten may go with it.

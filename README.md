@@ -2,53 +2,79 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-preserve-frontmatter-formatting)](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27preserve-frontmatter-formatting%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/preserve-frontmatter-formatting) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-preserve-frontmatter-formatting?label=Obsidian)](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting)
 
-**Keeps your YAML front matter the way you wrote it when a plugin changes your properties.** When any plugin edits a property of a note in [Obsidian](https://obsidian.md/), even through the documented API, Obsidian rewrites the note's whole front matter block. Comments disappear, quotes are dropped, blank lines go, and inline lists such as `[a, b]` are expanded to one item per line. That happens to every property in the block, including the ones the plugin never touched, and even when it changed nothing at all.
+Keeps the formatting of your YAML front matter - comments, quoting, blank lines, indentation and inline lists - when any plugin edits your properties.
 
-With this plugin enabled, a property change rewrites only the property that changed, and a change that changes nothing writes nothing. It covers every plugin that edits front matter through `app.fileManager.processFrontMatter()`, which includes some of Obsidian's own edits, and every plugin built on [`@mnaoumov/obsidian-lib`](https://github.com/mnaoumov/obsidian-lib) 6.0.0 or later. There are no settings: installing the plugin is the switch, and disabling it gives you Obsidian's own behavior back.
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/images/films/set-status.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-preserve-frontmatter-formatting/HEAD/images/films/set-status.png"><img src="images/films/set-status.gif" alt="Another plugin sets status: done on two copies of one hand-formatted note. Without this plugin the comments, quotes and inline list are gone; with it only the status line changes" width="600"></picture></a>
+
+<!-- markdownlint-enable MD033 -->
+
+- Only the property that changed is rewritten: comments, quotes, blank lines, indentation and inline `[a, b]` lists elsewhere in the block keep their exact characters.
+- A write that changes nothing writes nothing, so a plugin that only reads your properties no longer reformats them.
+- Covers every plugin that calls `app.fileManager.processFrontMatter()`, and plugins built on `@mnaoumov/obsidian-lib` 6.0.0 or later, with no change on their side.
+- Never makes a note worse than Obsidian would: a block it cannot splice faithfully falls back to Obsidian's own rewrite.
+- No settings: installing it is the switch, and disabling it gives you Obsidian's own behavior back.
+
+## Quick start
+
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/preserve-frontmatter-formatting) and enable it.
+2. Open a note whose front matter you formatted by hand, in Source mode.
+3. Change one property from the note's **Properties** view, or let any plugin change one: only that line changes.
+
+The documentation is an interactive demo vault, with buttons that edit a sample note's properties the way other plugins do. You can open it by:
+
+1. [Browsing it online](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/), with nothing installed.
+2. Running the `Preserve Frontmatter Formatting: Open demo vault` command, on desktop.
+3. Downloading `preserve-frontmatter-formatting-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/releases).
+
+## Feature tour
+
+### Only the changed property is rewritten
+
+When a plugin changes one property, Obsidian writes the whole block out again from scratch, so every property loses its formatting, including the ones the plugin never touched. With this plugin enabled, the write puts in only what changed. A value that does change is written in the default style, as Obsidian would write it.
 
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="A plugin sets status: done. Left: Obsidian. Right: this plugin" width="600"></a>
 
-<details>
-<summary>More screenshots</summary>
+<!-- markdownlint-enable MD033 -->
 
-<div>
+More: [Edit a property from any plugin](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/guides/edit-a-property-from-any-plugin/)
+
+### A change that changes nothing writes nothing
+
+Obsidian rewrites the block even when a plugin only reads the properties, so merely looking at your front matter can reformat it. With this plugin enabled, the note is left byte for byte as it was.
+
+<!-- markdownlint-disable MD033 -->
+
 <a href="https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="A read-only plugin. Left: rewritten anyway. Right: kept" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="A plugin sets status: done. Nothing else in the note moves" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="The same change without it: comments and quotes gone" width="270"></a>
-</div>
-
-</details>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+More: [A change that changes nothing writes nothing](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/guides/edit-a-property-from-any-plugin/#a-change-that-changes-nothing-writes-nothing)
 
-**The documentation is a demo vault.** Its notes explain what changes and why, with buttons that edit a sample note's properties the same way other plugins do, so you can compare the stored text with the plugin on and off.
+### Every plugin, without its cooperation
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+Plugins that call `app.fileManager.processFrontMatter()`, the documented API, are covered by a patch of that method, which also covers some of Obsidian's own edits. Plugins built on `@mnaoumov/obsidian-lib` 6.0.0 or later write through their own copy of the library, and this plugin switches that copy's formatting-preserving mode on for as long as it is enabled. A plugin that writes the note's text itself is not covered.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+More: [Which plugins it covers](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/guides/edit-a-property-from-any-plugin/#which-plugins-it-covers)
 
-1. Running the `Preserve Frontmatter Formatting: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `preserve-frontmatter-formatting-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/releases). It unzips into a single `preserve-frontmatter-formatting-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+### Never worse than Obsidian
 
-## What it does
+When it cannot prove that a change can be spliced into the block faithfully, for example because the block uses YAML anchors and aliases, it falls back to Obsidian's own rewrite for that one change, exactly as if it were not installed.
 
-- **Only the changed property is rewritten.** Every other line of the block keeps its exact characters: comments, including the spacing before them, single and double quotes, blank lines, indentation, inline `[a, b]` lists, and folded or literal text. [01 Edit a property from any plugin](<./demo-vault/01 Edit a property from any plugin.md>)
-- **A change that changes nothing writes nothing.** Obsidian rewrites the block even when a plugin only reads the properties, so a plugin that merely looks at your front matter can reformat it. With this plugin enabled, the note is left as it was. [01 Edit a property from any plugin](<./demo-vault/01 Edit a property from any plugin.md>)
-- **It covers plugins without their cooperation.** Plugins that call `app.fileManager.processFrontMatter()` are covered by a patch of that method. Plugins built on `@mnaoumov/obsidian-lib` 6.0.0 or later write front matter through their own copy of the library, and this plugin switches that copy's formatting-preserving mode on for as long as it is enabled.
+More: [When it steps back](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/guides/edit-a-property-from-any-plugin/#when-it-steps-back)
 
-A value that **does** change is written in the default style, so a changed quoted string comes back unquoted, the same as Obsidian would write it.
+## Documentation
 
-## What it deliberately does not do
-
-- **It never makes a note worse than Obsidian would.** When it cannot prove that a change can be spliced into the block faithfully, for example because the block uses YAML anchors and aliases, it falls back to Obsidian's own rewrite for that one change, exactly as if it were not installed.
-- **It does not cover a plugin that writes the note's text itself**, bypassing both routes above.
-- **It replaces `processFrontMatter()` for Markdown files rather than wrapping it**, because the formatting is lost inside that method, where a wrapper cannot reach. Another plugin that patched the same method **before** this one loaded is therefore not called for Markdown files; one that patches it **after** wraps this plugin as usual.
-- **It keeps comments as well as the `yaml` library can place them, which is not perfectly.** That library documents its own comment handling as not completely stable, in particular for trailing comments. Comments on lines the change does not reach are never re-emitted at all, so they are safe. A comment beside a property that is removed or rewritten may go with it.
+- [Documentation](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/): the demo vault as a website.
+- [Edit a property from any plugin](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/guides/edit-a-property-from-any-plugin/): what changes and why, which plugins are covered, and when it steps back.
+- [What it leaves to Obsidian](https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/guides/edit-a-property-from-any-plugin/#what-it-leaves-to-obsidian): changed values, other patches of `processFrontMatter()`, and comment placement.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `preserve-frontmatter-formatting`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting).
 
 ## See also
 
@@ -59,32 +85,6 @@ A value that **does** change is written in the default style, so a changed quote
 | [`yaml-comments`](https://github.com/alangrainger/obsidian-yaml-comments) | Unlisted BRAT starter; restores whole-line comments after `processFrontMatter()` | Same goal as `yaml-comments`; adds: inline comments, quotes, blank lines, indentation and inline lists; covers `obsidian-lib` writes |
 
 Last searched for similar plugins on 2026-11-22.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/preserve-frontmatter-formatting).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `preserve-frontmatter-formatting`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
