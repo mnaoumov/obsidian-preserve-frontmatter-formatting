@@ -52,6 +52,15 @@ The desktop suite sets the dark theme with `obsidian-integration-testing`'s `app
 
 **The decision, 2026-09-24.** The plugin renders nothing, so the frames are of what it changes: the stored TEXT of one hand-formatted note, in **Source mode** (Live Preview shows the Properties table, which hides every character this plugin keeps), after a real `app.fileManager.processFrontMatter()` write made exactly as another plugin would make it. Desktop puts two copies side by side — left written with this plugin disabled, right with it enabled — once for a write that sets `status: done` and once for a read-only callback. A phone cannot hold two panes, so the mobile pair splits the same comparison across its two frames. Captions were measured with `measureLabelCaption`, not counted.
 
+## The README hero film
+
+`src/captures/set-status.desktop-capture.integration.test.ts` records it, and `npm run capture:films` encodes it into `images/films/` (`npm run build` first: the stale-build guard refuses an older build). It shows the same two notes as the store screenshots, side by side in Source mode: a real `processFrontMatter()` write sets `status: done` on the left with the plugin disabled, then on the right with it enabled, and the last step puts both notes' text back so `encode-demo-films --loop=fail` sees the last frame equal the first. The `capture-films:desktop` and `capture-screenshots:desktop` projects in `scripts/vitest-config.ts` each name their own files, so one capture never re-records the other.
+
+## The documentation site
+
+- **`https://mnaoumov.dev/obsidian-preserve-frontmatter-formatting/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
+- **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.
+
 ## Traps
 
 - **The plugin id `preserve-frontmatter-formatting` can never be renamed once the community registry lists it.** It was chosen by the owner and checked free against the registry on 2026-09-24, right before the 1.0.0 submission.
