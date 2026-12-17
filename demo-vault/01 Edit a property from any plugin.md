@@ -30,7 +30,11 @@ await require('/demoSetup.ts').resetSampleNote(app);
 
 ## A change that changes nothing writes nothing
 
-Obsidian rewrites the block even when the callback only **reads** it. So a plugin that merely looks at your properties can reformat them. This button reads the sample note's properties through the same method and changes nothing:
+Obsidian rewrites the block even when the callback only **reads** it. So a plugin that merely looks at your properties can reformat them.
+
+%% docs-site: vault-only %%
+
+This button reads the sample note's properties through the same method and changes nothing:
 
 ```code-button
 ---
@@ -39,7 +43,9 @@ caption: Read the sample note's properties
 await require('/demoSetup.ts').readSampleNoteProperties(app);
 ```
 
-With this plugin enabled the note is left byte for byte as it was.
+%% docs-site: end %%
+
+With this plugin enabled, a read-only call leaves the note byte for byte as it was.
 
 ## Which plugins it covers
 
