@@ -1,6 +1,6 @@
 # Edit a property from any plugin
 
-Every plugin that edits front matter the documented way calls `app.fileManager.processFrontMatter()`. Obsidian parses the block into an object, lets the plugin change it, and then writes out the **whole** object again from scratch. That last step is where the formatting goes. Some of Obsidian's own edits go through the same method, so they lose it the same way.
+Every plugin that edits properties the documented way calls `app.fileManager.processFrontMatter()`. Obsidian parses the block into an object, lets the plugin change it, and then writes out the **whole** object again from scratch. That last step is where the formatting goes. Some of Obsidian's own edits go through the same method, so they lose it the same way.
 
 With this plugin enabled, the write puts in only what changed. Every property the change does not reach keeps its exact characters.
 
@@ -44,7 +44,7 @@ With this plugin enabled the note is left byte for byte as it was.
 ## Which plugins it covers
 
 - **Plugins that call `app.fileManager.processFrontMatter()`**, which is the documented API and what most plugins use.
-- **Plugins built on `@mnaoumov/obsidian-lib`**, which write front matter through their own copy of that library. They are covered while this plugin is enabled, with no change on their side. This needs a copy from 6.0.0 onwards.
+- **Plugins built on `@mnaoumov/obsidian-lib`**, which write properties through their own copy of that library. They are covered while this plugin is enabled, with no change on their side. This needs a copy from 6.0.0 onwards.
 
 It does not cover a plugin that writes the note's text itself, bypassing both.
 

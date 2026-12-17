@@ -2,7 +2,7 @@
 
 Welcome to the [Preserve Frontmatter Formatting](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/) demo vault.
 
-**The problem.** When a plugin changes a single property, Obsidian rewrites the note's whole YAML front matter. Comments disappear, quotes are dropped, blank lines go, and inline lists such as `[a, b]` become one item per line. That happens even to the properties the plugin never touched, and even when it changed nothing at all.
+**The problem.** When a plugin changes a single property, Obsidian rewrites all of the note's properties (the YAML frontmatter at the top of the note). Comments disappear, quotes are dropped, blank lines go, and inline lists such as `[a, b]` become one item per line. That happens even to the properties the plugin never touched, and even when it changed nothing at all.
 
 **What this plugin does.** While it is enabled, a property change rewrites only the property that changed, and a change that changes nothing writes nothing. Everything else in the block keeps the exact characters you typed. It has no settings: installing it is the switch, and disabling it gives you Obsidian's own behavior back.
 

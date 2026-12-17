@@ -2,7 +2,7 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-preserve-frontmatter-formatting)](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27preserve-frontmatter-formatting%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/preserve-frontmatter-formatting) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-preserve-frontmatter-formatting?label=Obsidian)](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting)
 
-Keeps the formatting of your YAML front matter - comments, quoting, blank lines, indentation and inline lists - when any plugin edits your properties.
+Keeps the YAML formatting of your properties - comments, quoting, blank lines, indentation and inline lists - when any plugin edits them.
 
 <!-- markdownlint-disable MD033 -->
 
@@ -19,7 +19,7 @@ Keeps the formatting of your YAML front matter - comments, quoting, blank lines,
 ## Quick start
 
 1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/preserve-frontmatter-formatting) and enable it.
-2. Open a note whose front matter you formatted by hand, in Source mode.
+2. Open a note whose properties you formatted by hand, in Source mode.
 3. Change one property from the note's **Properties** view, or let any plugin change one: only that line changes.
 
 The documentation is an interactive demo vault, with buttons that edit a sample note's properties the way other plugins do. You can open it by:
@@ -44,7 +44,7 @@ More: [Edit a property from any plugin](https://mnaoumov.dev/obsidian-preserve-f
 
 ### A change that changes nothing writes nothing
 
-Obsidian rewrites the block even when a plugin only reads the properties, so merely looking at your front matter can reformat it. With this plugin enabled, the note is left byte for byte as it was.
+Obsidian rewrites the block even when a plugin only reads the properties, so merely reading your properties can reformat them. With this plugin enabled, the note is left byte for byte as it was.
 
 <!-- markdownlint-disable MD033 -->
 
