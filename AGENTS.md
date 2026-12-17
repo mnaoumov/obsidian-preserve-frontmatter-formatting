@@ -66,3 +66,8 @@ The desktop suite sets the dark theme with `obsidian-integration-testing`'s `app
 - **The plugin id `preserve-frontmatter-formatting` can never be renamed once the community registry lists it.** It was chosen by the owner and checked free against the registry on 2026-09-24, right before the 1.0.0 submission.
 - **The demo-vault asset is `preserve-frontmatter-formatting-demo-vault.zip`, unversioned**, and it unzips into one `preserve-frontmatter-formatting-demo-vault-<version>` folder.
 - **`scripts/version.ts` carries no template-release guard, and must stay that way.**
+
+## Releasing
+
+- **A release is cut on CI**, by `.github/workflows/release.yml`, the thin `workflow_dispatch` caller of `obsidian-dev-toolkit`'s `obsidian-plugin-release.yml`: `gh workflow run release.yml -f bump=patch` (add `-f dry-run=true` to run the gate, the desktop integration suite on a Linux runner and the release script's dry run, and push nothing). The local script is `npm run release` (`scripts/version.ts`); `typescript-dev-toolkit` 14's preflight refuses a script named `version`.
+- **The workflow pins follow the installed toolkit.** After floating `@mnaoumov/obsidian-dev-toolkit`, run `npx update-workflow-pins`, or `workflow-pin-version-mismatch` fails the lint.
