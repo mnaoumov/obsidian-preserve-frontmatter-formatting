@@ -36,6 +36,44 @@ describe('processFrontMatterContent', () => {
     })).toBe(content);
   });
 
+  it('should write a change that only reorders the keys', () => {
+    const content = `---\na: 1   # first\nb: 2\nc: 3\n---\n${BODY}`;
+
+    const result = processFrontMatterContent(content, (frontmatter) => {
+      const entries = Object.entries(frontmatter);
+      for (const [key] of entries) {
+        // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- The reorder idiom deletes every key.
+        delete frontmatter[key];
+      }
+      for (const [key, value] of entries.reverse()) {
+        frontmatter[key] = value;
+      }
+    });
+
+    expect(Object.keys(parseFrontmatter(result))).toEqual(['c', 'b', 'a']);
+    expect(result).toContain('# first');
+  });
+
+  // The guard lets a nested reorder through, but `@mnaoumov/obsidian-lib`' engine still keeps a deep-equal nested
+  // mapping's old node, order included. Turn this into a plain `it` once the engine writes nested reorders.
+  it.fails('should write a change that only reorders the keys of a nested mapping', () => {
+    const content = `---\nnested:\n  a: 1\n  b: 2\n---\n${BODY}`;
+
+    const result = processFrontMatterContent(content, (frontmatter) => {
+      frontmatter['nested'] = Object.fromEntries(Object.entries(frontmatter['nested'] as object).reverse());
+    });
+
+    expect(Object.keys(parseFrontmatter(result)['nested'] as object)).toEqual(['b', 'a']);
+  });
+
+  it('should return the content unchanged when the callback leaves a list of mappings as it was', () => {
+    const content = `---\nitems:\n  - a:   1\n    b: 2\n---\n${BODY}`;
+
+    expect(processFrontMatterContent(content, () => {
+      // A read-only callback.
+    })).toBe(content);
+  });
+
   it('should leave an empty block alone when the callback changes nothing', () => {
     const content = `---\n---\n${BODY}`;
 
