@@ -65,7 +65,7 @@
     "eslint-plugin-tsdoc": {
       "minimatch": "^11.0.5"
     },
-    "glob": "^15.0.7",
+    "glob": "^15.0.9",
     "katex": "^0.19.1",
     "typescript": "6.0.3"
   },
@@ -97,8 +97,8 @@
     "nano-staged": "^1.0.2",
     "obsidian": "^1.16.0",
     "obsidian-integration-testing": "~18.4.0",
-    "obsidian-test-mocks": "^8.2.0",
-    "satori": "^0.67.0",
+    "obsidian-test-mocks": "^9.0.0",
+    "satori": "^0.67.1",
     "satteri": "^0.11.7",
     "sharp": "^0.35.6",
     "vitest": "^5.1.2"
