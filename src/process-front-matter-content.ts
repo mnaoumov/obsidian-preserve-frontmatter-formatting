@@ -52,7 +52,8 @@ export function processFrontMatterContent(content: string, callback: FrontMatter
  * Whether two front matter objects list their properties in the same order.
  *
  * `isDeepEqual()` ignores key order, but a reorder is a real change: Obsidian's own transform writes it, and a plugin
- * that sorts the properties (for example to match a schema) relies on that.
+ * that sorts the properties (for example to match a schema) relies on that. Only the top-level order is compared:
+ * the engine's `mergeItemValue()` keeps a deep-equal nested value as it is, so a nested reorder would not be written.
  *
  * @param a - The old front matter.
  * @param b - The new front matter.
