@@ -43,7 +43,25 @@ export function processFrontMatterContent(content: string, callback: FrontMatter
   const newFrontmatter = parseFrontmatterObject(content);
   callback(newFrontmatter);
 
-  return isDeepEqual(oldFrontmatter, newFrontmatter) ? content : setFrontmatter(content, newFrontmatter);
+  return isDeepEqual(oldFrontmatter, newFrontmatter) && hasSameKeyOrder(oldFrontmatter, newFrontmatter)
+    ? content
+    : setFrontmatter(content, newFrontmatter);
+}
+
+/**
+ * Whether two front matter objects list their properties in the same order.
+ *
+ * `isDeepEqual()` ignores key order, but a reorder is a real change: Obsidian's own transform writes it, and a plugin
+ * that sorts the properties (for example to match a schema) relies on that.
+ *
+ * @param a - The old front matter.
+ * @param b - The new front matter.
+ * @returns `true` when both list the same keys in the same order.
+ */
+function hasSameKeyOrder(a: GenericObject, b: GenericObject): boolean {
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  return keysA.length === keysB.length && keysA.every((key, index) => key === keysB[index]);
 }
 
 function parseFrontmatterObject(content: string): GenericObject {

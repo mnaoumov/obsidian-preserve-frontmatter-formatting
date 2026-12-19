@@ -36,6 +36,27 @@ describe('processFrontMatterContent', () => {
     })).toBe(content);
   });
 
+  it('should write a change that only reorders the properties, keeping their formatting', () => {
+    const content = `---\ntitle: "Old"   # the working title\ntags: [a, b]\nstatus: 'draft'\n---\n${BODY}`;
+
+    const result = processFrontMatterContent(content, (frontmatter) => {
+      const entries = Object.entries(frontmatter);
+      for (const [key] of entries) {
+        // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- The callback rebuilds the object in a new order.
+        delete frontmatter[key];
+      }
+      for (const [key, value] of entries.reverse()) {
+        frontmatter[key] = value;
+      }
+    });
+
+    expect(Object.keys(parseFrontmatter(result))).toEqual(['status', 'tags', 'title']);
+    expect(result).toContain('title: "Old"   # the working title');
+    expect(result).toContain('tags: [a, b]');
+    expect(result).toContain('status: \'draft\'');
+    expect(result.endsWith(`---\n${BODY}`)).toBe(true);
+  });
+
   it('should leave an empty block alone when the callback changes nothing', () => {
     const content = `---\n---\n${BODY}`;
 
