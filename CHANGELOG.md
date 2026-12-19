@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 1.1.2
+
+This release has 1 fix and 3 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- A processFrontMatter() change that only reorders keys writes nothing ([#1](https://github.com/mnaoumov/obsidian-preserve-frontmatter-formatting/issues/1))
+
+### Documentation
+
+- lay the README out for new users, existing users and contributors
+- build the documentation site from the demo vault
+- say properties in the plugin description
+
 ## 1.1.1
 
 This release has 9 documentation changes. 7 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
