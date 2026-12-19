@@ -43,7 +43,38 @@ export function processFrontMatterContent(content: string, callback: FrontMatter
   const newFrontmatter = parseFrontmatterObject(content);
   callback(newFrontmatter);
 
-  return isDeepEqual(oldFrontmatter, newFrontmatter) ? content : setFrontmatter(content, newFrontmatter);
+  return isUnchanged(oldFrontmatter, newFrontmatter) ? content : setFrontmatter(content, newFrontmatter);
+}
+
+function hasSameKeyOrder(a: unknown, b: unknown): boolean {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    return a.every((item, index) => hasSameKeyOrder(item, b[index]));
+  }
+
+  if (!isPlainObject(a) || !isPlainObject(b)) {
+    return true;
+  }
+
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  return keysA.every((key, index) => key === keysB[index] && hasSameKeyOrder(a[key], b[key]));
+}
+
+function isPlainObject(value: unknown): value is GenericObject {
+  return typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
+}
+
+/**
+ * Tells whether two values are the same front matter, key order included. `isDeepEqual` ignores key order, so a
+ * callback that only reorders the keys would otherwise read as a no-op, while Obsidian's own transform writes the new
+ * order.
+ *
+ * @param a - The first value.
+ * @param b - The second value.
+ * @returns Whether the two values are deep-equal and every mapping in them lists its keys in the same order.
+ */
+function isUnchanged(a: unknown, b: unknown): boolean {
+  return isDeepEqual(a, b) && hasSameKeyOrder(a, b);
 }
 
 function parseFrontmatterObject(content: string): GenericObject {
