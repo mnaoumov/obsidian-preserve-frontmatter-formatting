@@ -16,6 +16,7 @@
     "dataview",
     "dblclick",
     "ERESOLVE",
+    "domutils",
     "evals",
     "frontmatter",
     "GHSA",
@@ -51,6 +52,9 @@
     "edgedriver",
     "esbuild",
     "geckodriver"
+  ],
+  "ignoreRegExpList": [
+    "/GHSA(-[0-9a-z]{4}){3}/g"
   ],
   "ignoreWords": [],
   "import": [],
