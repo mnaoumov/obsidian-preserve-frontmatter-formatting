@@ -8,6 +8,8 @@ import {
 
 const PLUGIN_ID = 'preserve-frontmatter-formatting';
 const FORMATTED_NOTE = '---\n# A comment line.\ndish: "Pancakes"   # quoted on purpose\ntags: [breakfast, sweet]\n\nstatus: draft\n---\nBody\n';
+const REORDER_NOTE = '---\n# echo\nalpha: bravo # foxtrot\n# golf\ncharlie: delta # hotel\n---\nBody\n';
+const REORDER_NOTE_SWAPPED = '---\n# golf\ncharlie: delta # hotel\n# echo\nalpha: bravo # foxtrot\n---\nBody\n';
 const FORMATTED_NOTE_DONE = FORMATTED_NOTE.replace('status: draft', 'status: done');
 
 interface WriteResult {
@@ -30,6 +32,24 @@ describe('Preserve Frontmatter Formatting', () => {
 
     expect(result.afterChange).toBe(FORMATTED_NOTE_DONE);
     expect(result.afterReadOnly).toBe(FORMATTED_NOTE_DONE);
+  });
+
+  it('should move every comment with its property when a processFrontMatter change only reorders the properties', async () => {
+    const result = await evalInObsidian({
+      async callback({ app, REORDER_NOTE: note }): Promise<string> {
+        const file = await app.vault.create('reorder.md', note);
+        await app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
+          const { alpha } = frontmatter;
+          delete frontmatter['alpha'];
+          frontmatter['alpha'] = alpha;
+        });
+        return await app.vault.read(file);
+      },
+      input: { REORDER_NOTE },
+      vaultPath: getTemporaryVault().path
+    });
+
+    expect(result).toBe(REORDER_NOTE_SWAPPED);
   });
 
   it('should give Obsidian its own behavior back when the plugin is disabled', async () => {
