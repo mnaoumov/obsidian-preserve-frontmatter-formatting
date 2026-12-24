@@ -13,8 +13,10 @@
 
 import type { GenericObject } from '@mnaoumov/typescript-lib/type-guards';
 
-import { setFrontmatter } from '@mnaoumov/obsidian-lib/frontmatter';
-import { isDeepEqual } from '@mnaoumov/typescript-lib/object-utils';
+import {
+  checkIsSameFrontmatter,
+  setFrontmatter
+} from '@mnaoumov/obsidian-lib/frontmatter';
 import {
   getFrontMatterInfo,
   parseYaml
@@ -28,8 +30,8 @@ export type FrontMatterCallback = (frontmatter: GenericObject) => void;
 /**
  * Runs a `processFrontMatter()` callback against a note's content and returns the content to write.
  *
- * **A callback that changes nothing writes nothing.** This guard is the one deliberate departure from Obsidian's
- * own transform, which re-stringifies the block unconditionally, so that a plugin which merely READS the front
+ * **A callback that changes nothing writes nothing.** The key order counts: a callback that only reorders the keys
+ * writes the new order, as Obsidian does. This guard is the one deliberate departure from Obsidian's own transform, which re-stringifies the block unconditionally, so that a plugin which merely READS the front
  * matter through this API still rewrites it. It departs in two edge cases as well, both in the direction of losing
  * less: a block that is present but empty, or whose YAML is not a mapping, is deleted by Obsidian's transform even
  * when the callback does nothing; here it is left alone.
@@ -43,38 +45,7 @@ export function processFrontMatterContent(content: string, callback: FrontMatter
   const newFrontmatter = parseFrontmatterObject(content);
   callback(newFrontmatter);
 
-  return isUnchanged(oldFrontmatter, newFrontmatter) ? content : setFrontmatter(content, newFrontmatter);
-}
-
-function hasSameKeyOrder(a: unknown, b: unknown): boolean {
-  if (Array.isArray(a) && Array.isArray(b)) {
-    return a.every((item, index) => hasSameKeyOrder(item, b[index]));
-  }
-
-  if (!isPlainObject(a) || !isPlainObject(b)) {
-    return true;
-  }
-
-  const keysA = Object.keys(a);
-  const keysB = Object.keys(b);
-  return keysA.every((key, index) => key === keysB[index] && hasSameKeyOrder(a[key], b[key]));
-}
-
-function isPlainObject(value: unknown): value is GenericObject {
-  return typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype;
-}
-
-/**
- * Tells whether two values are the same front matter, key order included. `isDeepEqual` ignores key order, so a
- * callback that only reorders the keys would otherwise read as a no-op, while Obsidian's own transform writes the new
- * order.
- *
- * @param a - The first value.
- * @param b - The second value.
- * @returns Whether the two values are deep-equal and every mapping in them lists its keys in the same order.
- */
-function isUnchanged(a: unknown, b: unknown): boolean {
-  return isDeepEqual(a, b) && hasSameKeyOrder(a, b);
+  return checkIsSameFrontmatter(oldFrontmatter, newFrontmatter) ? content : setFrontmatter(content, newFrontmatter);
 }
 
 function parseFrontmatterObject(content: string): GenericObject {

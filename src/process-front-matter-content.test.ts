@@ -54,10 +54,7 @@ describe('processFrontMatterContent', () => {
     expect(result).toContain('# first');
   });
 
-  // The engine of `@mnaoumov/obsidian-lib` up to 14.0.1 leaves the comments above the FIRST key at the top of the block
-  // on a reorder, above whichever key became first; every other comment already moves with its key. Turn this into a
-  // plain `it` once the dependency carries the engine fix.
-  it.fails('should move every key of a reorder together with its own-line and trailing comments', () => {
+  it('should move every key of a reorder together with its own-line and trailing comments', () => {
     const content = `---\n# echo\nalpha: bravo # foxtrot\n# golf\ncharlie: delta # hotel\n---\n${BODY}`;
 
     const result = processFrontMatterContent(content, (frontmatter) => {
@@ -70,9 +67,7 @@ describe('processFrontMatterContent', () => {
     expect(result).toBe(`---\n# golf\ncharlie: delta # hotel\n# echo\nalpha: bravo # foxtrot\n---\n${BODY}`);
   });
 
-  // The guard lets a nested reorder through, but `@mnaoumov/obsidian-lib`' engine still keeps a deep-equal nested
-  // mapping's old node, order included. Turn this into a plain `it` once the engine writes nested reorders.
-  it.fails('should write a change that only reorders the keys of a nested mapping', () => {
+  it('should write a change that only reorders the keys of a nested mapping', () => {
     const content = `---\nnested:\n  a: 1\n  b: 2\n---\n${BODY}`;
 
     const result = processFrontMatterContent(content, (frontmatter) => {
