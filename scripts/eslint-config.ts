@@ -18,6 +18,13 @@ export const configs: Linter.Config[] = defineEslintConfigs({
             }
           ]
         }
+      },
+      {
+        files: ['demo-vault/_assets/CodeScriptToolkit/demoSetup.ts'],
+        rules: {
+          // The demo buttons write `status` as another plugin would: it is the note's own data, not a setting.
+          'obsidian-dev-toolkit/note-settings-under-plugin-key': ['error', { allowedKeys: ['status'] }]
+        }
       }
     );
   }
