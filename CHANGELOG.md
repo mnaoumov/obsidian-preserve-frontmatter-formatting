@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 1.2.0
+
+This release has 1 new feature and 1 fix. 3 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **frontmatter:** move each property's comments with it on a reorder, nested ones included
+
 ## 1.1.2
 
 This release has 1 fix and 3 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
