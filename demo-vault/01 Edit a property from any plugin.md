@@ -8,7 +8,7 @@ With this plugin enabled, the write puts in only what changed. Every property th
 
 [The sample note](<./Materials/Sample note.md>) has a hand-formatted block: a comment line, a quoted dish name with a comment after it, an inline tag list, a blank line and extra spaces. Open it in **Source mode** beside this note, then press:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Mark the sample note done
 ---
@@ -21,7 +21,7 @@ Manual equivalent: change **status** in the note's **Properties** view.
 
 To see what Obsidian does on its own, disable `Preserve Frontmatter Formatting` in **Settings -> Community plugins** and press the button again. The block comes back reformatted: no comments, no quotes, one tag per line. Put the note back the way it was with:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the sample note
 ---
@@ -36,7 +36,7 @@ Obsidian rewrites the block even when the callback only **reads** it. So a plugi
 
 This button reads the sample note's properties through the same method and changes nothing:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Read the sample note's properties
 ---
